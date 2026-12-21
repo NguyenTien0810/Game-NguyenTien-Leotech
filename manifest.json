@@ -1,0 +1,503 @@
+{
+ "schema": 1,
+ "game": "Nguyễn Tiến – Chào mừng bạn đến với Cty Leotech",
+ "version": "0.1.0",
+ "lock": {
+  "originalCount": 21,
+  "originalDir": "assets/original/",
+  "extraDir": "assets/extra/",
+  "hash": "sha256",
+  "rule": "Ảnh gốc chỉ đọc: không thay thế, không ghi đè, không dùng làm sprite. Mọi ảnh bổ sung nằm trong assets/extra/."
+ },
+ "core": [
+  "01-mo-dau",
+  "02-chon-muc-do",
+  "03-ban-do"
+ ],
+ "extra": {
+  "spritesDir": "assets/extra/sprites/",
+  "qcCardsDir": "assets/extra/qc-cards/",
+  "spriteExt": "png",
+  "qcCardExt": "png",
+  "spritePath": "assets/extra/sprites/{workshop}/{npc}.png",
+  "qcCardPath": "assets/extra/qc-cards/{workshop}/{npc}.png"
+ },
+ "lazy": {
+  "maxResidentWorkshops": 2,
+  "concurrency": 4
+ },
+ "audio": {
+  "lang": "zh-CN",
+  "rates": {
+   "normal": 1.0,
+   "slow": 0.65
+  }
+ },
+ "hearts": {
+  "vocabPerHeart": 15,
+  "phrasesPerHeart": 15
+ },
+ "levels": [
+  {
+   "id": 1,
+   "stars": 1,
+   "name": "Dễ",
+   "role": "Công nhân"
+  },
+  {
+   "id": 2,
+   "stars": 2,
+   "name": "Trung bình",
+   "role": "Tổ trưởng"
+  },
+  {
+   "id": 3,
+   "stars": 3,
+   "name": "Khó",
+   "role": "Kỹ sư quản lý"
+  },
+  {
+   "id": 4,
+   "stars": 4,
+   "name": "Cao cấp",
+   "role": "Chủ quản"
+  }
+ ],
+ "originals": [
+  {
+   "id": "01-mo-dau",
+   "role": "opening",
+   "note": "Màn hình mở đầu (nhập tên)",
+   "file": "assets/original/01-mo-dau.png",
+   "sha256": "40b786fa7636cf7cbcc782b8c15f82fb8b22cd33c7f013151aa762e0a50b6b13",
+   "status": "locked"
+  },
+  {
+   "id": "02-chon-muc-do",
+   "role": "level-select",
+   "note": "Chọn mức độ chơi (4 cấp)",
+   "file": "assets/original/02-chon-muc-do.png",
+   "sha256": "436583dbed4c27d5add18346b640f6a479ab635beebd242ae80d6f9fc807ffe9",
+   "status": "locked"
+  },
+  {
+   "id": "03-ban-do",
+   "role": "map",
+   "note": "Bản đồ công ty (ảnh IMG_5934 – chưa gửi lại)",
+   "file": "assets/original/03-ban-do.png",
+   "sha256": null,
+   "status": "pending"
+  },
+  {
+   "id": "04-roster-ep-nhua",
+   "role": "roster",
+   "note": "Danh sách tổ trưởng & cán bộ xưởng Ép Nhựa",
+   "file": "assets/original/04-roster-ep-nhua.png",
+   "sha256": "650b08e5d9ad62006691ce377839826876c924327ef7a63d9ddeb1946b9215ce",
+   "status": "locked"
+  },
+  {
+   "id": "05-roster-phun-son-in",
+   "role": "roster",
+   "note": "Danh sách xưởng Phun Sơn – In",
+   "file": "assets/original/05-roster-phun-son-in.png",
+   "sha256": "e756d280694bbc153e5742991986a3ddbf40e49f22f1d48b21489c2fea73a213",
+   "status": "locked"
+  },
+  {
+   "id": "06-roster-lap-rap-dong-goi",
+   "role": "roster",
+   "note": "Danh sách xưởng Lắp Ráp – Đóng Gói",
+   "file": "assets/original/06-roster-lap-rap-dong-goi.png",
+   "sha256": "40a00df68d59a07d156010cbc45adf65bcbc24515a07c9913761ef24438652d1",
+   "status": "locked"
+  },
+  {
+   "id": "07-chua-gan",
+   "role": "unassigned",
+   "note": "Slot dự trữ – gán tên + file + sha256 khi có ảnh",
+   "file": null,
+   "sha256": null,
+   "status": "pending"
+  },
+  {
+   "id": "08-chua-gan",
+   "role": "unassigned",
+   "note": "Slot dự trữ – gán tên + file + sha256 khi có ảnh",
+   "file": null,
+   "sha256": null,
+   "status": "pending"
+  },
+  {
+   "id": "09-chua-gan",
+   "role": "unassigned",
+   "note": "Slot dự trữ – gán tên + file + sha256 khi có ảnh",
+   "file": null,
+   "sha256": null,
+   "status": "pending"
+  },
+  {
+   "id": "10-chua-gan",
+   "role": "unassigned",
+   "note": "Slot dự trữ – gán tên + file + sha256 khi có ảnh",
+   "file": null,
+   "sha256": null,
+   "status": "pending"
+  },
+  {
+   "id": "11-chua-gan",
+   "role": "unassigned",
+   "note": "Slot dự trữ – gán tên + file + sha256 khi có ảnh",
+   "file": null,
+   "sha256": null,
+   "status": "pending"
+  },
+  {
+   "id": "12-chua-gan",
+   "role": "unassigned",
+   "note": "Slot dự trữ – gán tên + file + sha256 khi có ảnh",
+   "file": null,
+   "sha256": null,
+   "status": "pending"
+  },
+  {
+   "id": "13-chua-gan",
+   "role": "unassigned",
+   "note": "Slot dự trữ – gán tên + file + sha256 khi có ảnh",
+   "file": null,
+   "sha256": null,
+   "status": "pending"
+  },
+  {
+   "id": "14-chua-gan",
+   "role": "unassigned",
+   "note": "Slot dự trữ – gán tên + file + sha256 khi có ảnh",
+   "file": null,
+   "sha256": null,
+   "status": "pending"
+  },
+  {
+   "id": "15-chua-gan",
+   "role": "unassigned",
+   "note": "Slot dự trữ – gán tên + file + sha256 khi có ảnh",
+   "file": null,
+   "sha256": null,
+   "status": "pending"
+  },
+  {
+   "id": "16-chua-gan",
+   "role": "unassigned",
+   "note": "Slot dự trữ – gán tên + file + sha256 khi có ảnh",
+   "file": null,
+   "sha256": null,
+   "status": "pending"
+  },
+  {
+   "id": "17-chua-gan",
+   "role": "unassigned",
+   "note": "Slot dự trữ – gán tên + file + sha256 khi có ảnh",
+   "file": null,
+   "sha256": null,
+   "status": "pending"
+  },
+  {
+   "id": "18-chua-gan",
+   "role": "unassigned",
+   "note": "Slot dự trữ – gán tên + file + sha256 khi có ảnh",
+   "file": null,
+   "sha256": null,
+   "status": "pending"
+  },
+  {
+   "id": "19-chua-gan",
+   "role": "unassigned",
+   "note": "Slot dự trữ – gán tên + file + sha256 khi có ảnh",
+   "file": null,
+   "sha256": null,
+   "status": "pending"
+  },
+  {
+   "id": "20-chua-gan",
+   "role": "unassigned",
+   "note": "Slot dự trữ – gán tên + file + sha256 khi có ảnh",
+   "file": null,
+   "sha256": null,
+   "status": "pending"
+  },
+  {
+   "id": "21-chua-gan",
+   "role": "unassigned",
+   "note": "Slot dự trữ – gán tên + file + sha256 khi có ảnh",
+   "file": null,
+   "sha256": null,
+   "status": "pending"
+  }
+ ],
+ "workshops": [
+  {
+   "id": "ep-nhua",
+   "order": 1,
+   "name": "Xưởng Ép Nhựa",
+   "zh": "注塑车间",
+   "pinyin": "zhùsù chējiān",
+   "roster": "04-roster-ep-nhua",
+   "npcs": [
+    {
+     "id": "a-hieu",
+     "name": "A Hiệu"
+    },
+    {
+     "id": "a-tuong",
+     "name": "A Tưởng"
+    },
+    {
+     "id": "a-thuan",
+     "name": "A Thuần"
+    },
+    {
+     "id": "c-hue",
+     "name": "C Huệ"
+    },
+    {
+     "id": "a-phuong",
+     "name": "A Phương"
+    },
+    {
+     "id": "c-lan",
+     "name": "C Lan"
+    },
+    {
+     "id": "a-uy",
+     "name": "A Úy"
+    },
+    {
+     "id": "a-dong",
+     "name": "A Động"
+    },
+    {
+     "id": "a-khai",
+     "name": "A Khải"
+    },
+    {
+     "id": "a-hung",
+     "name": "A Hùng"
+    },
+    {
+     "id": "a-beo",
+     "name": "A Béo"
+    },
+    {
+     "id": "c-ha",
+     "name": "C Hà"
+    },
+    {
+     "id": "c-hien",
+     "name": "C Hiền"
+    },
+    {
+     "id": "a-thai",
+     "name": "A Thái"
+    }
+   ],
+   "data": "assets/data/ep-nhua.json",
+   "dataOptional": true
+  },
+  {
+   "id": "phun-son",
+   "order": 2,
+   "name": "Xưởng Phun Sơn",
+   "zh": "喷漆车间",
+   "pinyin": "pēnqī chējiān",
+   "roster": "05-roster-phun-son-in",
+   "npcs": [
+    {
+     "id": "qc-mai",
+     "name": "QC Mai",
+     "role": "qc"
+    },
+    {
+     "id": "zhuguan",
+     "name": "主管",
+     "zh": "主管",
+     "pinyin": "zhǔguǎn",
+     "vi": "Quản lý / chủ quản xưởng",
+     "role": "supervisor"
+    },
+    {
+     "id": "a-trang",
+     "name": "A Tráng"
+    },
+    {
+     "id": "a-thai",
+     "name": "A Thái"
+    },
+    {
+     "id": "a-khang",
+     "name": "A Khang"
+    },
+    {
+     "id": "a-khuyen",
+     "name": "A Khuyến"
+    },
+    {
+     "id": "a-quan",
+     "name": "A Quân"
+    },
+    {
+     "id": "a-ka",
+     "name": "A Ka"
+    },
+    {
+     "id": "a-dung",
+     "name": "A Dũng"
+    },
+    {
+     "id": "a-tuan",
+     "name": "A Tuấn"
+    }
+   ],
+   "data": "assets/data/phun-son.json",
+   "dataOptional": true
+  },
+  {
+   "id": "in",
+   "order": 3,
+   "name": "Xưởng In",
+   "zh": "印刷车间",
+   "pinyin": "yìnshuā chējiān",
+   "roster": "05-roster-phun-son-in",
+   "npcs": [
+    {
+     "id": "c-lanh",
+     "name": "C Lanh"
+    },
+    {
+     "id": "zhuguan",
+     "name": "主管",
+     "zh": "主管",
+     "pinyin": "zhǔguǎn",
+     "vi": "Quản lý / chủ quản xưởng",
+     "role": "supervisor"
+    },
+    {
+     "id": "a-hoa",
+     "name": "A Hòa"
+    },
+    {
+     "id": "a-khoa",
+     "name": "A Khoa"
+    },
+    {
+     "id": "a-thanh",
+     "name": "A Thành"
+    },
+    {
+     "id": "a-truong",
+     "name": "A Trượng"
+    },
+    {
+     "id": "a-chi",
+     "name": "A Chí"
+    },
+    {
+     "id": "a-sy",
+     "name": "A Sỹ"
+    },
+    {
+     "id": "a-dung",
+     "name": "A Dũng"
+    },
+    {
+     "id": "a-nghia",
+     "name": "A Nghĩa"
+    }
+   ],
+   "data": "assets/data/in.json",
+   "dataOptional": true
+  },
+  {
+   "id": "lap-rap",
+   "order": 4,
+   "name": "Xưởng Lắp Ráp",
+   "zh": "组装车间",
+   "pinyin": "zǔzhuāng chējiān",
+   "roster": "06-roster-lap-rap-dong-goi",
+   "npcs": [
+    {
+     "id": "thuy-co",
+     "name": "Thuỷ cồ"
+    },
+    {
+     "id": "c-thu",
+     "name": "C Thu"
+    },
+    {
+     "id": "c-hue",
+     "name": "C Huế"
+    },
+    {
+     "id": "c-trang",
+     "name": "C Trang"
+    },
+    {
+     "id": "c-van",
+     "name": "C Vân"
+    },
+    {
+     "id": "c-hong",
+     "name": "C Hồng"
+    },
+    {
+     "id": "c-xim",
+     "name": "C Xim"
+    },
+    {
+     "id": "c-phuong-anh",
+     "name": "C Phương Anh"
+    },
+    {
+     "id": "c-hien",
+     "name": "C Hiến"
+    }
+   ],
+   "data": "assets/data/lap-rap.json",
+   "dataOptional": true
+  },
+  {
+   "id": "dong-goi",
+   "order": 5,
+   "name": "Xưởng Đóng Gói",
+   "zh": "包装车间",
+   "pinyin": "bāozhuāng chējiān",
+   "roster": "06-roster-lap-rap-dong-goi",
+   "npcs": [
+    {
+     "id": "c-quyen",
+     "name": "C Quyên"
+    },
+    {
+     "id": "a-viet",
+     "name": "A Việt"
+    },
+    {
+     "id": "c-thuy",
+     "name": "C Thuý"
+    },
+    {
+     "id": "c-hoa",
+     "name": "C Hoà"
+    },
+    {
+     "id": "c-trang",
+     "name": "C Trang"
+    },
+    {
+     "id": "c-loan",
+     "name": "C Loan"
+    }
+   ],
+   "data": "assets/data/dong-goi.json",
+   "dataOptional": true
+  }
+ ]
+}
