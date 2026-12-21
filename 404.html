@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Không tìm thấy trang – Leotech</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>
+  html, body { margin:0; height:100%; background:#0b1230; color:#eaf6ff;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  body { display:grid; place-items:center; text-align:center; padding:24px; }
+  h1 { font-size:clamp(28px,6vw,56px); margin:0 0 .2em; }
+  p { margin:.4em 0 1.2em; opacity:.85; }
+  a { display:inline-block; padding:.7em 1.4em; border-radius:12px; border:1px solid #7fe6ff;
+    background:#12306a; color:#eaf6ff; text-decoration:none; font-size:1.05rem; }
+  small { display:block; margin-top:1.2em; opacity:.55; }
+</style>
+</head>
+<body>
+<main>
+  <h1>404</h1>
+  <p>Trang này không có trong Cty Leotech.<br>Quay lại sảnh để chơi tiếp nhé!</p>
+  <a id="home" href="./">Về màn hình mở đầu</a>
+  <small id="auto"></small>
+</main>
+<script>
+  // GitHub Pages dạng dự án: https://<user>.github.io/<repo>/…  → gốc game là /<repo>/
+  // Hosting ở gốc tên miền: gốc game là /
+  (function () {
+    var seg = location.pathname.split('/').filter(Boolean);
+    var project = /\.github\.io$/.test(location.hostname) && seg.length > 0;
+    var base = project ? '/' + seg[0] + '/' : '/';
+    document.getElementById('home').href = base;
+    document.getElementById('auto').textContent = 'Tự động quay về sau 5 giây…';
+    setTimeout(function () { location.replace(base); }, 5000);
+  })();
+</script>
+</body>
+</html>
