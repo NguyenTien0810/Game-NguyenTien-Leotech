@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Nguyễn Tiến – Chào mừng bạn đến với Cty Leotech</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b1230">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+  :root { --bg:#0b1230; --ink:#eaf6ff; --glow:#7fe6ff; --ok:#2fd36b; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; overflow:hidden; touch-action:manipulation; }
+  body { display:grid; place-items:center;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+
+  /* Sân khấu 16:9 – tỉ lệ đúng với ảnh gốc, tự co theo màn hình (PC + điện thoại ngang) */
+  #stage { position:relative; width:min(100vw, calc(100vh * 16 / 9)); aspect-ratio:16/9; background:#000; overflow:hidden; }
+  .screen { position:absolute; inset:0; display:none; background-size:100% 100%; background-position:center; }
+  .screen.active { display:block; }
+  .hot { position:absolute; border:0; padding:0; margin:0; background:transparent; cursor:pointer; border-radius:12px; }
+  .hot:focus-visible { outline:3px solid var(--glow); }
+
+  /* Màn 1: mở đầu */
+  #name { position:absolute; left:34.6%; top:59.1%; width:30.8%; height:8.6%; border:0; border-radius:10px;
+    background:transparent; color:#183050; font-size:clamp(12px,2.4vw,30px); padding:0 4%; outline:none; }
+  #name:focus, #name:not(:placeholder-shown) { background:#eaf6ff; }
+  #okShade { position:absolute; left:41.4%; top:70.8%; width:17.3%; height:9%; border-radius:14px;
+    background:rgba(8,16,40,.62); pointer-events:none; transition:opacity .25s; }
+  #okShade.off { opacity:0; }
+
+  /* Màn 2: chọn mức độ – ô được chọn có ánh sáng trắng chạy quanh viền */
+  .card.sel { box-shadow:0 0 0 3px #fff, 0 0 22px 6px rgba(255,255,255,.75); animation:pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow:0 0 0 3px #fff, 0 0 34px 12px rgba(255,255,255,.35); } }
+
+  /* Màn 3–5: khung tạm để thử nạp xưởng + hội thoại (sẽ thay bằng ảnh bản đồ) */
+  .panel { position:absolute; inset:0; padding:3% 4%; overflow:auto; background:linear-gradient(#10204a,#0b1230); }
+  .panel h2 { margin:.2em 0 .5em; font-size:clamp(16px,2.6vw,32px); }
+  .row { display:flex; flex-wrap:wrap; gap:.6em; margin:.6em 0; }
+  .btn { border:1px solid var(--glow); background:#12306a; color:var(--ink); border-radius:10px;
+    padding:.5em .9em; font-size:clamp(12px,1.8vw,20px); cursor:pointer; }
+  .btn:active { transform:scale(.97); }
+  #dlgBox { margin-top:1em; padding:1em; border:1px solid var(--glow); border-radius:12px; background:rgba(255,255,255,.06); }
+  .hanzi { font-size:clamp(20px,3.4vw,44px); }
+
+  /* Màn nạp */
+  #boot { position:absolute; inset:0; z-index:9; display:grid; place-items:center; background:var(--bg); text-align:center; }
+  #boot.done { display:none; }
+  #bar { width:50%; height:8px; margin:12px auto 0; border-radius:8px; background:#1d2c5c; overflow:hidden; }
+  #bar i { display:block; height:100%; width:0; background:linear-gradient(90deg,#7fe6ff,#b98bff); transition:width .15s; }
+  #toast { position:absolute; left:50%; bottom:4%; transform:translateX(-50%); z-index:10; max-width:90%;
+    padding:.5em 1em; border-radius:10px; background:rgba(0,0,0,.78); font-size:clamp(11px,1.6vw,18px); display:none; text-align:center; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="boot"><div><div id="bootText">Đang tải Leotech…</div><div id="bar"><i></i></div></div></div>
+
+  <!-- 1. Mở đầu -->
+  <section id="s-opening" class="screen">
+    <input id="name" type="text" maxlength="24" placeholder=" " autocomplete="off" autocapitalize="words" aria-label="Tên người chơi">
+    <div id="okShade"></div>
+    <button id="btnOk" class="hot" style="left:41.4%;top:70.8%;width:17.3%;height:9%" aria-label="OK – Bắt đầu"></button>
+    <button id="btnSettings" class="hot" style="left:4.2%;top:85.6%;width:3.6%;height:6.4%" aria-label="Cài đặt"></button>
+    <button id="btnSound" class="hot" style="left:11.4%;top:85.6%;width:3.6%;height:6.4%" aria-label="Âm thanh"></button>
+    <button id="btnHelp" class="hot" style="left:91.9%;top:85.6%;width:3.6%;height:6.4%" aria-label="Hướng dẫn"></button>
+  </section>
+
+  <!-- 2. Chọn mức độ -->
+  <section id="s-level" class="screen">
+    <button class="hot card" data-level="1" style="left:3.7%;top:24.5%;width:21.4%;height:61%" aria-label="Cấp 1 – Công nhân"></button>
+    <button class="hot card" data-level="2" style="left:27.7%;top:24.5%;width:21%;height:61%" aria-label="Cấp 2 – Tổ trưởng"></button>
+    <button class="hot card" data-level="3" style="left:51.2%;top:24.5%;width:21.2%;height:61%" aria-label="Cấp 3 – Kỹ sư quản lý"></button>
+    <button class="hot card" data-level="4" style="left:74.6%;top:23%;width:21.9%;height:62.5%" aria-label="Cấp 4 – Chủ quản"></button>
+    <button id="btnSkip" class="hot" style="left:31.8%;top:88%;width:16.5%;height:9.5%" aria-label="Bỏ qua"></button>
+    <button id="btnLevelOk" class="hot" style="left:51.6%;top:88%;width:16.6%;height:9.5%" aria-label="OK"></button>
+  </section>
+
+  <!-- 3. Bản đồ (khung tạm: dùng để thử lazy-load + hội thoại) -->
+  <section id="s-map" class="screen">
+    <div class="panel">
+      <h2>Bản đồ công ty – <span id="who"></span> ❤ <span id="hearts">0</span></h2>
+      <div>Chọn xưởng để nạp (chỉ xưởng được chọn mới tải ảnh/sprite):</div>
+      <div id="wsButtons" class="row"></div>
+      <div id="npcButtons" class="row"></div>
+      <div id="dlgBox" hidden>
+        <div id="dlgName"></div>
+        <div id="dlgZh" class="hanzi"></div>
+        <div id="dlgPy"></div>
+        <div id="dlgVi"></div>
+        <div class="row">
+          <button class="btn" id="btnSpeak">🔊 Thường</button>
+          <button class="btn" id="btnSlow">🐌 0.65x</button>
+          <button class="btn" id="btnBack">Quay lại xưởng</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" role="status"></div>
+</div>
+
+<script type="module">
+import * as storage from './src/core/storage.js';
+import * as assets from './src/core/assetLoader.js';
+import * as audio from './src/core/audio.js';
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+// ---------- tiện ích giao diện ----------
+let toastTimer = 0;
+function toast(msg, ms = 3200) {
+  const t = $('#toast'); t.textContent = msg; t.style.display = 'block';
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.style.display = 'none'), ms);
+}
+
+function show(id) {
+  $$('.screen').forEach((s) => s.classList.toggle('active', s.id === id));
+}
+
+function setBackground(el, originalId) {
+  return assets.loadOriginal(originalId).then((r) => {
+    if (r) el.style.backgroundImage = `url("${r.url}")`;
+    return r;
+  });
+}
+
+// ---------- trạng thái phiên ----------
+const session = { workshopId: null, npcId: null };
+
+// ---------- khai báo: mở hội thoại với NPC ----------
+/**
+ * Mở hội thoại với một NPC trong một xưởng.
+ * Mọi nơi trong game (bản đồ, nút tròn bên trái, bấm biển tên NPC…) đều gọi hàm này.
+ *
+ * - Kiểm tra workshopId/npcId theo manifest (id NPC chỉ duy nhất TRONG một xưởng:
+ *   "a-thai" có ở Ép Nhựa và Phun Sơn, "c-trang" có ở Lắp Ráp và Đóng Gói).
+ * - Lazy-load: nạp xưởng nếu chưa có (sprite NPC, thẻ QC, dữ liệu từ vựng/mẫu câu).
+ * - Phát sự kiện 'leotech:dialogue-open' để module hội thoại (Hán tự + Pinyin + Việt,
+ *   nút Từ vựng / Mẫu câu, loa, micro) lắng nghe và hiển thị.
+ *
+ * @param {string} workshopId  'ep-nhua' | 'phun-son' | 'in' | 'lap-rap' | 'dong-goi'
+ * @param {string} npcId       id NPC trong manifest, ví dụ 'a-beo', 'qc-mai', 'zhuguan'
+ * @returns {Promise<boolean>} true nếu mở được
+ */
+async function openDialogueWithNpc(workshopId, npcId) {
+  const workshop = assets.getWorkshop(workshopId);
+  const npc = assets.getNpc(workshopId, npcId);
+  if (!workshop || !npc) {
+    console.error(`[openDialogueWithNpc] không tìm thấy xưởng/NPC: ${workshopId}/${npcId}`);
+    toast('Không tìm thấy nhân vật này.');
+    return false;
+  }
+  let bundle;
+  try {
+    bundle = await assets.loadWorkshop(workshopId);
+  } catch (e) {
+    console.error(e);
+    toast(e instanceof assets.OriginalTamperedError ? e.message : 'Không tải được xưởng, thử lại nhé.');
+    return false;
+  }
+  session.workshopId = workshopId;
+  session.npcId = npcId;
+  document.dispatchEvent(new CustomEvent('leotech:dialogue-open', {
+    detail: {
+      workshop, npc, bundle,
+      sprite: assets.getNpcSprite(workshopId, npcId),
+      qcCard: assets.getNpcQcCard(workshopId, npcId),
+      player: storage.getPlayer(),
+    },
+  }));
+  return true;
+}
+window.openDialogueWithNpc = openDialogueWithNpc;
+
+// Hiển thị tạm (module hội thoại thật sẽ thay thế): chào bằng tên người chơi + nút loa
+document.addEventListener('leotech:dialogue-open', (e) => {
+  const { npc, workshop, player } = e.detail;
+  const zh = npc.zh || npc.name;
+  $('#dlgBox').hidden = false;
+  $('#dlgName').textContent = `${npc.name} · ${workshop.name}`;
+  $('#dlgZh').textContent = npc.zh ? npc.zh : '你好！';
+  $('#dlgPy').textContent = npc.pinyin || 'nǐ hǎo!';
+  $('#dlgVi').textContent = `Xin chào ${player.name || 'bạn'}!`;
+  $('#btnSpeak').onclick = () => audio.speakNormal(npc.zh ? zh : '你好');
+  $('#btnSlow').onclick = () => audio.speakSlow(npc.zh ? zh : '你好');
+});
+
+// ---------- màn 1: mở đầu ----------
+const nameInput = $('#name');
+const refreshOk = () => $('#okShade').classList.toggle('off', nameInput.value.trim().length > 0);
+nameInput.addEventListener('input', refreshOk);
+nameInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#btnOk').click(); });
+
+$('#btnOk').addEventListener('click', () => {
+  const name = nameInput.value.trim();
+  if (!name) { nameInput.focus(); return; }
+  audio.unlock();
+  storage.setPlayer({ name });
+  show('s-level');
+});
+$('#btnSound').addEventListener('click', () => toast(audio.toggleMuted() ? 'Đã tắt âm thanh' : 'Đã bật âm thanh'));
+$('#btnSettings').addEventListener('click', () => toast('Cài đặt: sắp có'));
+$('#btnHelp').addEventListener('click', () => toast('Nhập tên → chọn mức độ → vào bản đồ công ty'));
+
+// ---------- màn 2: chọn mức độ ----------
+let chosenLevel = 1;
+function selectLevel(n) {
+  chosenLevel = n;
+  $$('#s-level .card').forEach((c) => c.classList.toggle('sel', +c.dataset.level === n));
+}
+$$('#s-level .card').forEach((c) => c.addEventListener('click', () => selectLevel(+c.dataset.level)));
+$('#btnSkip').addEventListener('click', () => { selectLevel(1); enterMap(); }); // Bỏ qua = mức dễ nhất
+$('#btnLevelOk').addEventListener('click', enterMap);
+
+// ---------- màn 3: bản đồ (khung tạm) ----------
+function enterMap() {
+  storage.setPlayer({ level: chosenLevel });
+  const p = storage.getPlayer();
+  $('#who').textContent = p.name;
+  $('#hearts').textContent = storage.totalHearts();
+  show('s-map');
+  // ảnh bản đồ gốc (nếu đã có) làm nền; chưa có thì giữ khung tạm
+  setBackground($('#s-map'), '03-ban-do').then((r) => { if (r) $('#s-map .panel').style.background = 'transparent'; });
+}
+
+function renderWorkshopButtons() {
+  const box = $('#wsButtons');
+  assets.listWorkshops().forEach((w) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = w.name;
+    b.addEventListener('click', async () => {
+      b.disabled = true; const old = b.textContent;
+      try {
+        await assets.loadWorkshop(w.id, { onProgress: (d, t) => (b.textContent = `${w.name} ${Math.round((d / t) * 100)}%`) });
+        renderNpcButtons(w.id);
+      } catch (e) {
+        toast(e instanceof assets.OriginalTamperedError ? e.message : 'Lỗi tải xưởng');
+      } finally { b.disabled = false; b.textContent = old; }
+    });
+    b.addEventListener('pointerenter', () => assets.prefetchWorkshop(w.id));
+    box.append(b);
+  });
+}
+
+function renderNpcButtons(workshopId) {
+  const box = $('#npcButtons'); box.replaceChildren();
+  assets.getWorkshop(workshopId).npcs.forEach((n) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = n.name;
+    b.addEventListener('click', () => openDialogueWithNpc(workshopId, n.id));
+    box.append(b);
+  });
+}
+$('#btnBack').addEventListener('click', () => { $('#dlgBox').hidden = true; audio.stop(); });
+
+// ---------- khởi động ----------
+async function boot() {
+  try {
+    storage.init();
+    await assets.loadManifest();
+    storage.init(assets.getManifest().hearts);
+    audio.configure(assets.getManifest().audio);
+
+    const bar = $('#bar i');
+    await assets.preloadCore((d, t) => (bar.style.width = `${(d / t) * 100}%`));
+    await setBackground($('#s-opening'), '01-mo-dau');
+    await setBackground($('#s-level'), '02-chon-muc-do');
+
+    const saved = storage.getPlayer();
+    if (saved.name) { nameInput.value = saved.name; chosenLevel = saved.level; }
+    refreshOk();
+    selectLevel(chosenLevel);
+    renderWorkshopButtons();
+
+    $('#boot').classList.add('done');
+    show('s-opening');
+
+    // Kiểm tra toàn bộ ảnh gốc lúc rảnh – báo nếu có file bị đổi
+    const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1500));
+    idle(() => assets.verifyOriginals().then((rep) => {
+      const bad = rep.filter((r) => r.status === 'tampered' || r.status === 'missing');
+      if (bad.length) console.warn('[ảnh gốc] có vấn đề:', bad);
+      else console.info('[ảnh gốc] đã xác thực', rep.filter((r) => r.status === 'ok').length, 'ảnh;',
+        rep.filter((r) => r.status === 'pending').length, 'slot đang chờ ảnh.');
+    }).catch(console.error));
+
+    if (!storage.isPersistent()) toast('Trình duyệt đang chặn lưu dữ liệu – tiến độ chỉ giữ trong phiên này.');
+    if (audio.isSupported() && !audio.hasChineseVoice()) console.info('[audio] chưa thấy giọng tiếng Trung trên máy này.');
+  } catch (e) {
+    console.error(e);
+    $('#bootText').textContent = e instanceof assets.OriginalTamperedError
+      ? e.message
+      : 'Không khởi động được game: ' + e.message + ' (mở bằng máy chủ web, không mở trực tiếp file).';
+  }
+}
+boot();
+</script>
+</body>
+</html>
